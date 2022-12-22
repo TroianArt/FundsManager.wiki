@@ -1,1 +1,1 @@
-[Security.pdf](https://github.com/TroianArt/FundsManager/files/10290215/Security.pdf)
+![image](https://user-images.githubusercontent.com/57559998/209221543-7ba593ff-9af4-4bbb-bc92-a065a25bfea6.png)
