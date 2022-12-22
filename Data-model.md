@@ -1,9 +1,9 @@
 ![image](https://user-images.githubusercontent.com/57559998/209221931-a633688c-aee3-464b-9889-a3c504346838.png)
-**User table contains:**
+User table contains:
 - User ID
 - User login
 - Hashed user password
-**UserDetails table contains:**
+UserDetails table contains:
 - User name
 - User surname
 - User email
