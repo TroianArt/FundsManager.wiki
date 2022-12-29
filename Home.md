@@ -29,3 +29,5 @@ accounts among users and see income/expenses statistics.
 
 ### CID:
 ![CID](https://user-images.githubusercontent.com/55802555/210008599-e0e64784-02d2-4d8c-934a-5f88110b6ee4.jpg)
+
+### RMA data:
