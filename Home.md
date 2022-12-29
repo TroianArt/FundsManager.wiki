@@ -28,4 +28,4 @@ accounts among users and see income/expenses statistics.
 - View all transactions made with ability to filter
 
 ### CID:
-![CID](https://user-images.githubusercontent.com/55802555/210008550-bb7b8042-cd24-40b8-b701-bb6f1679dcb1.png)
+![CID](https://user-images.githubusercontent.com/55802555/210008599-e0e64784-02d2-4d8c-934a-5f88110b6ee4.jpg)
