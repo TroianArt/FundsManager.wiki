@@ -56,6 +56,139 @@ Threat model can be found [here](https://github.com/TroianArt/FundsManager/blob/
 
 ![DB Diagram](https://github.com/TroianArt/FundsManager/blob/master/Content/db_security.png)
 
+**3. An adversary may spoof an Azure administrator and gain access to Azure subscription portal**
+
+<table>
+  <tr> <td>State</td> <td>Mitigation Implemented</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Spoofing</td> </tr>
+  <tr> <td>Description</td> <td>An adversary may spoof an Azure administrator and gain access to Azure subscription portal if the administrator's credentials are compromised.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>Enable fine-grained access management to Azure Subscription using RBAC. Enable Azure Multi-Factor Authentication for Azure Administrators.</td> </tr>
+  <tr> <td>SDL Phase</td> <td>Implementation</td> </tr>
+</table>
+
+**4. Data Store Denies Azure SQL Database Potentially Writing Data**
+
+<table>
+  <tr> <td>State</td> <td>Mitigation Implemented</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Repudiation</td> </tr>
+  <tr> <td>Description</td> <td>Azure SQL Database claims that it did not write data received from an entity on the other side of the trust boundary. Consider using logging or auditing to record the source, time, and summary of the received data.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>Azure SQL Server provides logs in sys.event_log table.</td> </tr>
+  <tr> <td>SDL Phase</td> <td>Implementation</td> </tr>
+</table>
+
+**5. An adversary can deny actions performed on Azure SQL Database due to a lack of auditing**
+
+<table>
+  <tr> <td>State</td> <td>Mitigation Implemented</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Repudiation</td> </tr>
+  <tr> <td>Description</td> <td>An adversary can deny actions performed on Azure SQL Database due to a lack of auditing.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>Enable auditing on Azure SQL Database instances to track and log database events. After configuring and customizing the audited events, enable threat detection to receive alerts on anomalous database activities indicating potential security threats.</td> </tr>
+  <tr> <td>SDL Phase</td> <td>Implementation</td> </tr>
+</table>
+
+**6. An adversary can read confidential data due to weak connection string configuration**
+
+<table>
+  <tr> <td>State</td> <td>Mitigation Implemented</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Information Disclosure</td> </tr>
+  <tr> <td>Description</td> <td>An adversary can read confidential data due to weak connection string configuration.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>Clients connecting to an Azure SQL Database instance using a connection string should ensure encrypt=true and trustservercertificate=false are set. This configuration ensures that connections are encrypted only if there is a verifiable server certificate (otherwise the connection attempt fails). This helps protect against Man-In-The-Middle attacks.</td> </tr>
+  <tr> <td>SDL Phase</td> <td>Implementation</td> </tr>
+</table>
+
+**7. An adversary having access to the storage container (e.g. physical access to the storage media) may be able to read sensitive data**
+
+<table>
+  <tr> <td>State</td> <td>Mitigation Implemented</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Information Disclosure</td> </tr>
+  <tr> <td>Description</td> <td>An adversary having access to the storage container (e.g. physical access to the storage media) may be able to read sensitive data</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>Enable Transparent Data Encryption (TDE) on Azure SQL Database instances to have data encrypted at rest. Use the Always Encrypted feature to allow client applications to encrypt sensitive data before it is sent to the Azure SQL Database.</td> </tr>
+  <tr> <td>SDL Phase</td> <td>Implementation</td> </tr>
+</table>
+
+**8. Potential Excessive Resource Consumption for FundManager Application or Azure SQL Database**
+
+<table>
+  <tr> <td>State</td> <td>Mitigation Implemented</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Denial Of Service</td> </tr>
+  <tr> <td>Description</td> <td>	Does FundManager Application or Azure SQL Database take explicit steps to control resource consumption? Resource consumption attacks can be hard to deal with, and there are times that it makes sense to let the OS do the job. Be careful that your resource requests don't deadlock, and that they do timeout.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>	Network level denial of service mitigations are automatically enabled as part of the Azure platform (Basic Azure DDoS Protection).</td> </tr>
+  <tr> <td>SDL Phase</td> <td>Implementation</td> </tr>
+</table>
+
+**9. An adversary can gain unauthorized access to Azure SQL database due to weak account policy**
+
+<table>
+  <tr> <td>State</td> <td>Needs Investigation</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Elevation Of Privilege</td> </tr>
+  <tr> <td>Description</td> <td>Due to poorly configured account policies, adversary can launch brute force attacks on Azure SQL Database</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>When possible use Azure Active Directory Authentication for connecting to SQL Database.</td> </tr>
+  <tr> <td>SDL Phase</td> <td>Design</td> </tr>
+</table>
+
+**10. Spoofing of Destination Data Store Azure SQL Database**
+
+<table>
+  <tr> <td>State</td> <td>Mitigation Implemented</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Spoofing</td> </tr>
+  <tr> <td>Description</td> <td>Azure SQL Database may be spoofed by an attacker and this may lead to data being written to the attacker's target instead of Azure SQL Database. Consider using a standard authentication mechanism to identify the destination data store.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>Hardcoded connection string :handshake:</td> </tr>
+  <tr> <td>SDL Phase</td> <td>Implementation</td> </tr>
+</table>
+
+**11. Spoofing of Destination Data Store Azure SQL Database**
+
+<table>
+  <tr> <td>State</td> <td>Needs Investigation</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Spoofing</td> </tr>
+  <tr> <td>Description</td> <td>Azure SQL Database may be spoofed by an attacker and this may lead to data being written to the attacker's target instead of Azure SQL Database. Consider using a standard authentication mechanism to identify the destination data store.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>Hardcoded connection string :handshake:</td> </tr>
+  <tr> <td>SDL Phase</td> <td>Design</td> </tr>
+</table>
+
+**12. Spoofing of Destination Data Store Azure SQL Database**
+
+<table>
+  <tr> <td>State</td> <td>Needs Investigation</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Spoofing</td> </tr>
+  <tr> <td>Description</td> <td>Azure SQL Database may be spoofed by an attacker and this may lead to data being written to the attacker's target instead of Azure SQL Database. Consider using a standard authentication mechanism to identify the destination data store.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>Hardcoded connection string :handshake:</td> </tr>
+  <tr> <td>SDL Phase</td> <td>Design</td> </tr>
+</table>
+
+**13. Spoofing of Destination Data Store Azure SQL Database**
+
+<table>
+  <tr> <td>State</td> <td>Not Applicable</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Spoofing</td> </tr>
+  <tr> <td>Description</td> <td>Azure SQL Database may be spoofed by an attacker and this may lead to data being written to the attacker's target instead of Azure SQL Database. Consider using a standard authentication mechanism to identify the destination data store.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>Hardcoded connection string :handshake:</td> </tr>
+  <tr> <td>SDL Phase</td> <td>Implementation</td> </tr>
+</table>
+
+**14. Spoofing of Destination Data Store Azure SQL Database**
+
+<table>
+  <tr> <td>State</td> <td>Mitigation Implemented</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Spoofing</td> </tr>
+  <tr> <td>Description</td> <td>Azure SQL Database may be spoofed by an attacker and this may lead to data being written to the attacker's target instead of Azure SQL Database. Consider using a standard authentication mechanism to identify the destination data store.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>Hardcoded connection string :handshake:</td> </tr>
+  <tr> <td>SDL Phase</td> <td>Implementation</td> </tr>
+</table>
+
+
 ## Interaction: DB query response
 
 ![DB Diagram](https://github.com/TroianArt/FundsManager/blob/master/Content/db_security.png)
