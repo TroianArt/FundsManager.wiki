@@ -60,6 +60,61 @@ Threat model can be found [here](https://github.com/TroianArt/FundsManager/blob/
 
 ![DB Diagram](https://github.com/TroianArt/FundsManager/blob/master/Content/db_security.png)
 
+**15. Spoofing of Destination Data Store Azure SQL Database**
+
+<table>
+  <tr> <td>State</td> <td>Mitigation Implemented</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Spoofing</td> </tr>
+  <tr> <td>Description</td> <td>Azure SQL Database may be spoofed by an attacker and this may lead to data being written to the attacker's target instead of Azure SQL Database. Consider using a standard authentication mechanism to identify the destination data store.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>Hardcoded connection string :handshake:</td> </tr>
+  <tr> <td>SDL Phase</td> <td>Design</td> </tr>
+</table>
+
+**16. An adversary may spoof an Azure administrator and gain access to Azure subscription portal**
+
+<table>
+  <tr> <td>State</td> <td>Mitigation Implemented</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Spoofing</td> </tr>
+  <tr> <td>Description</td> <td>IAn adversary may spoof an Azure administrator and gain access to Azure subscription portal if the administrator's credentials are compromised.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>Enable Azure Multi-Factor Authentication for Azure Administrators.</td> </tr>
+  <tr> <td>SDL Phase</td> <td>Implementation</td> </tr>
+</table>
+
+**17. An adversary having access to the storage container (e.g. physical access to the storage media) may be able to read sensitive data**
+
+<table>
+  <tr> <td>State</td> <td>Not Applicable</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Information Disclosure</td> </tr>
+  <tr> <td>Description</td> <td>An adversary having access to the storage container (e.g. physical access to the storage media) may be able to read sensitive data.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>Enable Transparent Data Encryption (TDE) on Azure SQL Database instances to have data encrypted at rest. Use the Always Encrypted feature to allow client applications to encrypt sensitive data before it is sent to the Azure SQL Database.</td> </tr>
+  <tr> <td>SDL Phase</td> <td>Implementation</td> </tr>
+</table>
+
+**18. An adversary can gain long term, persistent access to an Azure SQL DB instance through the compromise of local user account password(s)**
+
+<table>
+  <tr> <td>State</td> <td>Mitigation Implemented</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Elevation Of Privilege</td> </tr>
+  <tr> <td>Description</td> <td>An adversary can gain long term, persistent access to an Azure SQL DB instance through the compromise of local user account password(s).</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>It is recommended to rotate user account passwords (e.g. those used in connection strings) regularly, in accordance with your organization's policies. Store secrets in a secret storage solution (e.g. Azure Key Vault).</td> </tr>
+  <tr> <td>SDL Phase</td> <td>Implementation</td> </tr>
+</table>
+
+**19. An adversary may abuse weak Azure SQL Database configuration**
+
+<table>
+  <tr> <td>State</td> <td>Needs Investigation</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Elevation Of Privilege</td> </tr>
+  <tr> <td>Description</td> <td>An adversary may abuse weak Azure SQL Database configuration.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td> Mitigation(s):	Enable SQL Vulnerability Assessment to gain visibility into the security posture of your Azure SQL Database instances. Acting on the assessment results help reduce attack surface and enhance your database security.</td> </tr>
+  <tr> <td>SDL Phase</td> <td>Design</td> </tr>
+</table>
+
 ## Interaction: HTTPS Response
 
 ![API Diagram](https://github.com/TroianArt/FundsManager/blob/master/Content/api_security.png)
