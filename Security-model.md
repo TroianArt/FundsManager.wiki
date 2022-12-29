@@ -25,3 +25,19 @@ Threat model can be found [here](https://github.com/TroianArt/FundsManager/blob/
 ## Diagram: Diagram 1
 
 ![Threat Diagram](https://github.com/TroianArt/FundsManager/blob/master/Content/security%20diagram.png)
+
+## Interaction: API Request
+
+![API Diagram](https://github.com/TroianArt/FundsManager/blob/master/Content/api_security.png)
+
+## Interaction: DB query
+
+![DB Diagram](https://github.com/TroianArt/FundsManager/blob/master/Content/db_security.png)
+
+## Interaction: DB query response
+
+![DB Diagram](https://github.com/TroianArt/FundsManager/blob/master/Content/db_security.png)
+
+## Interaction: HTTPS Response
+
+![API Diagram](https://github.com/TroianArt/FundsManager/blob/master/Content/api_security.png)
