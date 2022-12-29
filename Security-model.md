@@ -63,3 +63,25 @@ Threat model can be found [here](https://github.com/TroianArt/FundsManager/blob/
 ## Interaction: HTTPS Response
 
 ![API Diagram](https://github.com/TroianArt/FundsManager/blob/master/Content/api_security.png)
+
+**20. An adversary may spoof FundManager Application and gain access to Web API**
+
+<table>
+  <tr> <td>State</td> <td>Mitigation Implemented</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Tampering</td> </tr>
+  <tr> <td>Description</td> <td>If a dataflow contains XML, XML processing threats (DTD and XSLT code execution) may be exploited.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>.NET XmlReader provides mitigations for this case.</td> </tr>
+  <tr> <td>SDL Phase</td> <td>Implementation</td> </tr>
+</table>
+
+**21. Potential Process Crash or Stop for NBU API**
+
+<table>
+  <tr> <td>State</td> <td>Mitigation Implemented</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Denial Of Service</td> </tr>
+  <tr> <td>Description</td> <td>NBU API crashes, halts, stops or runs slowly; in all cases violating an availability metric.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>Add one more currency API for reserve</td> </tr>
+  <tr> <td>SDL Phase</td> <td>Implementation</td> </tr>
+</table>
