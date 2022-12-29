@@ -30,6 +30,28 @@ Threat model can be found [here](https://github.com/TroianArt/FundsManager/blob/
 
 ![API Diagram](https://github.com/TroianArt/FundsManager/blob/master/Content/api_security.png)
 
+**1. An adversary may spoof FundManager Application and gain access to Web API**
+
+<table>
+  <tr> <td>State</td> <td>Mitigation Implemented</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Spoofing</td> </tr>
+  <tr> <td>Description</td> <td>If proper authentication is not in place, an adversary can spoof a source process or external entity and gain unauthorized access to the Web Application</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>API is public, so authentication is not needed</td> </tr>
+  <tr> <td>SDL Phase</td> <td>Implementation</td> </tr>
+</table>
+
+**2. Spoofing the NBU API Process**
+
+<table>
+  <tr> <td>State</td> <td>Not Applicable</td> </tr>
+  <tr> <td>Priority</td> <td>High</td> </tr>
+  <tr> <td>Category</td> <td>Spoofing</td> </tr>
+  <tr> <td>Description</td> <td>NBU API may be spoofed by an attacker and this may lead to information disclosure by FundManager Application. Consider using a standard authentication mechanism to identify the destination process.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td></td> </tr>
+  <tr> <td>SDL Phase</td> <td>Implementation</td> </tr>
+</table>
+
 ## Interaction: DB query
 
 ![DB Diagram](https://github.com/TroianArt/FundsManager/blob/master/Content/db_security.png)
