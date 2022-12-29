@@ -1,4 +1,4 @@
-![image](https://user-images.githubusercontent.com/57559998/209223182-4de3817c-60e2-49fb-aa71-6fcd67c140da.png)
+![image](https://github.com/TroianArt/FundsManager/blob/master/Content/analytics.png)
 ## Funnel 1:
 - Average bank accounts per user
 - Average transactions per user
