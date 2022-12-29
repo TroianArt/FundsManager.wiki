@@ -133,58 +133,58 @@ Threat model can be found [here](https://github.com/TroianArt/FundsManager/blob/
   <tr> <td>SDL Phase</td> <td>Design</td> </tr>
 </table>
 
-**10. Spoofing of Destination Data Store Azure SQL Database**
+**10. An adversary can gain unauthorized access to resources in an Azure subscription**
 
 <table>
   <tr> <td>State</td> <td>Mitigation Implemented</td> </tr>
   <tr> <td>Priority</td> <td>High</td> </tr>
-  <tr> <td>Category</td> <td>Spoofing</td> </tr>
-  <tr> <td>Description</td> <td>Azure SQL Database may be spoofed by an attacker and this may lead to data being written to the attacker's target instead of Azure SQL Database. Consider using a standard authentication mechanism to identify the destination data store.</td> </tr>
-  <tr> <td>Possible Mitigation(s)</td> <td>Hardcoded connection string :handshake:</td> </tr>
+  <tr> <td>Category</td> <td>Elevation Of Privilege</td> </tr>
+  <tr> <td>Description</td> <td>An adversary can gain unauthorized access to resources in Azure subscription. The adversary can be either a disgruntled internal user, or someone who has stolen the credentials of an Azure subscription.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>Enable fine-grained access management to Azure Subscription using RBAC.</td> </tr>
   <tr> <td>SDL Phase</td> <td>Implementation</td> </tr>
 </table>
 
-**11. Spoofing of Destination Data Store Azure SQL Database**
+**11. An adversary can gain unauthorized access to Azure SQL DB instances due to weak network security configuration.**
 
 <table>
   <tr> <td>State</td> <td>Needs Investigation</td> </tr>
   <tr> <td>Priority</td> <td>High</td> </tr>
-  <tr> <td>Category</td> <td>Spoofing</td> </tr>
-  <tr> <td>Description</td> <td>Azure SQL Database may be spoofed by an attacker and this may lead to data being written to the attacker's target instead of Azure SQL Database. Consider using a standard authentication mechanism to identify the destination data store.</td> </tr>
-  <tr> <td>Possible Mitigation(s)</td> <td>Hardcoded connection string :handshake:</td> </tr>
+  <tr> <td>Category</td> <td>Elevation Of Privilege</td> </tr>
+  <tr> <td>Description</td> <td>An adversary can gain unauthorized access to Azure SQL DB instances due to weak network security configuration.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>Restrict access to Azure SQL Database instances by configuring server-level and database-level firewall rules to permit connections from selected networks (e.g. a virtual network or a custom set of IP addresses) where possible.</td> </tr>
   <tr> <td>SDL Phase</td> <td>Design</td> </tr>
 </table>
 
-**12. Spoofing of Destination Data Store Azure SQL Database**
+**12. A compromised identity may permit more privileges than intended to an adversary due to weak permission and role assignments**
 
 <table>
   <tr> <td>State</td> <td>Needs Investigation</td> </tr>
   <tr> <td>Priority</td> <td>High</td> </tr>
-  <tr> <td>Category</td> <td>Spoofing</td> </tr>
-  <tr> <td>Description</td> <td>Azure SQL Database may be spoofed by an attacker and this may lead to data being written to the attacker's target instead of Azure SQL Database. Consider using a standard authentication mechanism to identify the destination data store.</td> </tr>
-  <tr> <td>Possible Mitigation(s)</td> <td>Hardcoded connection string :handshake:</td> </tr>
+  <tr> <td>Category</td> <td>Elevation Of Privilege</td> </tr>
+  <tr> <td>Description</td> <td>A compromised identity may permit more privileges than intended to an adversary due to weak permission and role assignments.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>It is recommended to review permission and role assignments to ensure the users are granted the least privileges necessary. </td> </tr>
   <tr> <td>SDL Phase</td> <td>Design</td> </tr>
 </table>
 
-**13. Spoofing of Destination Data Store Azure SQL Database**
+**13. An adversary can gain long term, persistent access to an Azure SQL DB instance through the compromise of local user account password(s)**
 
 <table>
   <tr> <td>State</td> <td>Not Applicable</td> </tr>
   <tr> <td>Priority</td> <td>High</td> </tr>
-  <tr> <td>Category</td> <td>Spoofing</td> </tr>
-  <tr> <td>Description</td> <td>Azure SQL Database may be spoofed by an attacker and this may lead to data being written to the attacker's target instead of Azure SQL Database. Consider using a standard authentication mechanism to identify the destination data store.</td> </tr>
-  <tr> <td>Possible Mitigation(s)</td> <td>Hardcoded connection string :handshake:</td> </tr>
+  <tr> <td>Category</td> <td>Elevation Of Privilege</td> </tr>
+  <tr> <td>Description</td> <td>	An adversary can gain long term, persistent access to an Azure SQL DB instance through the compromise of local user account password(s).</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>It is recommended to rotate user account passwords (e.g. those used in connection strings) regularly, in accordance with your organization's policies. Store secrets in a secret storage solution (e.g. Azure Key Vault).</td> </tr>
   <tr> <td>SDL Phase</td> <td>Implementation</td> </tr>
 </table>
 
-**14. Spoofing of Destination Data Store Azure SQL Database**
+**14. An adversary may abuse weak Azure SQL Database configuration**
 
 <table>
   <tr> <td>State</td> <td>Mitigation Implemented</td> </tr>
   <tr> <td>Priority</td> <td>High</td> </tr>
-  <tr> <td>Category</td> <td>Spoofing</td> </tr>
-  <tr> <td>Description</td> <td>Azure SQL Database may be spoofed by an attacker and this may lead to data being written to the attacker's target instead of Azure SQL Database. Consider using a standard authentication mechanism to identify the destination data store.</td> </tr>
-  <tr> <td>Possible Mitigation(s)</td> <td>Hardcoded connection string :handshake:</td> </tr>
+  <tr> <td>Category</td> <td>Elevation Of Privilege</td> </tr>
+  <tr> <td>Description</td> <td>An adversary may abuse weak Azure SQL Database configuration.</td> </tr>
+  <tr> <td>Possible Mitigation(s)</td> <td>Enable SQL Vulnerability Assessment to gain visibility into the security posture of your Azure SQL Database instances. Acting on the assessment results help reduce attack surface and enhance your database security.</td> </tr>
   <tr> <td>SDL Phase</td> <td>Implementation</td> </tr>
 </table>
 
